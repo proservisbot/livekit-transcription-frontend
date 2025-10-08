@@ -16,19 +16,19 @@ export default function Home() {
                 <Image
                   width={122.667}
                   height={64}
-                  src="/images/groq-logomark.svg"
+                  src="https://servisbot.com/wp-content/themes/servisbot/images/servisbot-logo.png"
                   alt="Servisbot logo"
                   className="h-8 w-auto"
                 />
               </a>
               <div>
-                Built with{" "}
+                Built by{" "}
                 <a
-                  href="https://docs.livekit.io/agents"
+                  href="https://www.servisbot.com"
                   className="pb-[1px] border-b border-white/40 hover:border-white/80 transition-all duration-75 ease-out"
                   target="_blank"
                 >
-                  LiveKit
+                  Servisbot
                 </a>
               </div>
             </div>
