@@ -28,12 +28,14 @@ export const ConnectionProvider = ({
   }>({ wsUrl: "", token: "", shouldConnect: false });
 
   const connect = async () => {
+    console.log("Connecting to LiveKit URL:", process.env.NEXT_PUBLIC_LIVEKIT_URL);
     if (!process.env.NEXT_PUBLIC_LIVEKIT_URL) {
       throw new Error("NEXT_PUBLIC_LIVEKIT_URL is not set");
     }
     const { accessToken } = await fetch(TOKEN_ENDPOINT).then((res) =>
       res.json(),
     );
+    console.log("Fetched token:", accessToken ? "present" : "missing");
     setConnectionDetails({
       wsUrl: process.env.NEXT_PUBLIC_LIVEKIT_URL,
       token: accessToken,

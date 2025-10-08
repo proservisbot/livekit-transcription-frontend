@@ -16,6 +16,8 @@
 
 A basic example of a speech transcription frontend using LiveKit.
 
+See [CHANGELOG.md](CHANGELOG.md) for recent changes.
+
 ## Dev Setup
 
 Clone the repository and install dependencies to a virtual environment:
@@ -27,7 +29,7 @@ pnpm install
 
 Set up the environment by copying `.env.example` to `.env.local` and filling in the required values:
 
-- `LIVEKIT_URL`
+- `NEXT_PUBLIC_LIVEKIT_URL` (e.g., ws://localhost:7880 for local development)
 - `LIVEKIT_API_KEY`
 - `LIVEKIT_API_SECRET`
 
