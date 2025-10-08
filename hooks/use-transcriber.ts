@@ -15,7 +15,7 @@ export function useTranscriber() {
   const state = useConnectionState();
   const room = useMaybeRoomContext();
   const [transcriptions, setTranscriptions] = useState<{
-    [id: string]: TranscriptionSegment;
+    [participantIdentity: string]: TranscriptionSegment[];
   }>({});
 
   useEffect(() => {
@@ -34,14 +34,28 @@ export function useTranscriber() {
       participant?: Participant,
       publication?: TrackPublication
     ) => {
-      void participant;
-      void publication;
+      if (!participant) return;
+
+      console.log('Transcription received:', { identity: participant.identity, segments: segments.map(s => ({ id: s.id, text: s.text })) });
 
       setTranscriptions((prev) => {
         const newTranscriptions = { ...prev };
-        for (const segment of segments) {
-          newTranscriptions[segment.id] = segment;
+        const identity = participant.identity;
+        if (!newTranscriptions[identity]) {
+          newTranscriptions[identity] = [];
         }
+        for (const segment of segments) {
+          const existingIndex = newTranscriptions[identity].findIndex(s => s.id === segment.id);
+          if (existingIndex >= 0) {
+            // Update existing
+            newTranscriptions[identity][existingIndex] = segment;
+          } else {
+            // Add new
+            newTranscriptions[identity].push(segment);
+          }
+        }
+        // Sort by firstReceivedTime
+        newTranscriptions[identity].sort((a, b) => a.firstReceivedTime - b.firstReceivedTime);
         return newTranscriptions;
       });
     };

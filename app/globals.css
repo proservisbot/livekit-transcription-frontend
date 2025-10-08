@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  @apply bg-groq-accent-bg;
+  @apply bg-servisbot-accent-bg;
   --foreground: #ffffff;
 
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;

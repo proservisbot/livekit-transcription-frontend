@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 import colors from "tailwindcss/colors";
 
-const groq = {
+const servisbot = {
   "accent-bg": "#434343",
 };
 
@@ -15,7 +15,7 @@ export default {
   theme: {
     colors: {
       ...colors,
-      groq,
+      servisbot,
     },
   },
   plugins: [],

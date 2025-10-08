@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { ConnectionState } from "livekit-client";
+import { ConnectionState, TranscriptionSegment } from "livekit-client";
 import { useTranscriber } from "@/hooks/use-transcriber";
 
 export interface TypewriterProps {
@@ -19,13 +19,18 @@ export function Typewriter({ typingSpeed = 50 }: TypewriterProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   const transcriptionEndRef = useRef<HTMLDivElement>(null);
-  const text = useMemo(() =>
-    Object.values(transcriptions)
-      .toSorted((a, b) => a.firstReceivedTime - b.firstReceivedTime)
-      .map((t) => t.text.trim())
-      .join("\n"),
-    [transcriptions],
-  );
+  const text = useMemo(() => {
+    const allSegments: { segment: TranscriptionSegment; label: string }[] = [];
+    for (const [identity, segments] of Object.entries(transcriptions)) {
+      const label = identity.includes('user') ? 'Caller' : 'Agent';
+      for (const segment of segments) {
+        allSegments.push({ segment, label });
+      }
+    }
+    // Sort by firstReceivedTime
+    allSegments.sort((a, b) => a.segment.firstReceivedTime - b.segment.firstReceivedTime);
+    return allSegments.map(({ segment, label }) => `${label}: ${segment.text.trim()}`).join("\n");
+  }, [transcriptions]);
 
   useEffect(() => {
     if (text.length === 0) {
@@ -73,7 +78,7 @@ export function Typewriter({ typingSpeed = 50 }: TypewriterProps) {
 
   return (
     <div className="relative h-full text-lg font-mono pl-3 relative pt-2 pb-16">
-      <div className="pointer-events-none h-1/4 absolute top-0 left-0 w-full bg-gradient-to-b from-groq-accent-bg to-transparent"></div>
+      <div className="pointer-events-none h-1/4 absolute top-0 left-0 w-full bg-gradient-to-b from-servisbot-accent-bg to-transparent"></div>
       {state === ConnectionState.Disconnected && (
         <div className="text-white/40 h-full items-center pb-16 max-w-md flex">
           <p>{emptyTextIntro}</p>

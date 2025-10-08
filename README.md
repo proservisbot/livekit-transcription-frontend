@@ -14,7 +14,7 @@
   <a href="https://blog.livekit.io/">Blog</a>
 </p>
 
-A basic example of a speech transcription frontend using LiveKit.
+A basic example of a speech transcription frontend using LiveKit. It displays real-time transcriptions labeled by participant (Agent or Caller) in a conversational format.
 
 See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
